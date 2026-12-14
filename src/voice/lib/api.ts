@@ -148,6 +148,7 @@ export const api = {
   hasApiKey: () => invoke<boolean>("voice_has_api_key"),
   setApiKey: (key: string) => invoke<void>("voice_set_api_key", { key }),
   clearApiKey: () => invoke<void>("voice_clear_api_key"),
+  getPairingPayload: () => invoke<string>("voice_get_pairing_payload"),
 
   getState: () => invoke<StatusEvent>("voice_get_state"),
   getStartupWarning: () => invoke<string | null>("voice_get_startup_warning"),

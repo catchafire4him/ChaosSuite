@@ -658,3 +658,16 @@ pub fn voice_set_api_key(key: String, state: State<'_, Arc<VoiceState>>) -> CmdR
 pub fn voice_clear_api_key() -> CmdResult<()> {
     secrets::clear_api_key().map_err(fail)
 }
+
+
+#[tauri::command]
+pub fn voice_get_pairing_payload() -> Result<String, String> {
+    let key = secrets::get_api_key()
+        .ok_or_else(|| "No Gemini API key set. Save a key below first.".to_string())?;
+    let payload = serde_json::json!({
+        "app": "chaos-voice",
+        "v": 1,
+        "apiKey": key,
+    });
+    serde_json::to_string(&payload).map_err(|e| e.to_string())
+}

@@ -6,8 +6,10 @@ import {
   Download,
   FolderOpen,
   Mic,
+  QrCode,
   RefreshCw,
 } from "lucide-react";
+import QRCode from "qrcode";
 import {
   checkForAppUpdate,
   downloadAndInstallUpdate,
@@ -55,6 +57,9 @@ export function SettingsPage({ settings, onUpdateSettings }: Props) {
   const [updateError, setUpdateError] = useState<string | null>(null);
   const [installingUpdate, setInstallingUpdate] = useState(false);
   const [downloadPct, setDownloadPct] = useState<number | null>(null);
+
+  const [pairingQrUrl, setPairingQrUrl] = useState<string | null>(null);
+  const [pairingError, setPairingError] = useState<string | null>(null);
 
   const refreshConflicts = () => {
     suiteApi.getShortcutConflicts().then(setConflicts).catch(() => {});
@@ -548,12 +553,84 @@ export function SettingsPage({ settings, onUpdateSettings }: Props) {
       )}
 
       {tab === "voice" && (
-        <div className="voice-scope">
-          <VoiceSettingsView
-            activeTab={voiceTab}
-            onTabChange={setVoiceTab}
-            onApiKeyChange={() => {}}
-          />
+        <div className="space-y-5">
+          {/* Android QR Pairing Card */}
+          <section
+            className="rounded-xl p-5 border space-y-3"
+            style={{
+              background: "var(--bg-surface)",
+              borderColor: "var(--border-subtle)",
+            }}
+          >
+            <div className="flex items-center justify-between flex-wrap gap-3">
+              <div>
+                <div className="flex items-center gap-2 text-sm font-semibold">
+                  <QrCode className="w-4 h-4" style={{ color: "var(--accent)" }} />
+                  Pair Android Phone (Chaos Voice)
+                </div>
+                <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
+                  Scan this QR code from the Chaos Voice Android app to securely transfer your Gemini API key without typing it.
+                </p>
+              </div>
+              <button
+                onClick={async () => {
+                  if (pairingQrUrl) {
+                    setPairingQrUrl(null);
+                    setPairingError(null);
+                    return;
+                  }
+                  setPairingError(null);
+                  try {
+                    const payload = await voiceApi.getPairingPayload();
+                    const dataUrl = await QRCode.toDataURL(payload, {
+                      width: 220,
+                      margin: 2,
+                      color: { dark: "#111827", light: "#ffffff" },
+                    });
+                    setPairingQrUrl(dataUrl);
+                  } catch (err) {
+                    setPairingError(
+                      err instanceof Error ? err.message : String(err)
+                    );
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-white cursor-pointer"
+                style={{ background: "var(--accent)" }}
+              >
+                <QrCode className="w-3.5 h-3.5" />
+                {pairingQrUrl ? "Hide QR Code" : "Show Pairing QR Code"}
+              </button>
+            </div>
+
+            {pairingError && (
+              <p className="text-xs" style={{ color: "var(--danger)" }}>
+                {pairingError}
+              </p>
+            )}
+
+            {pairingQrUrl && (
+              <div className="pt-2 flex flex-col items-start gap-2">
+                <div className="p-3 rounded-xl bg-white inline-block shadow-sm">
+                  <img
+                    src={pairingQrUrl}
+                    alt="Chaos Voice Pairing QR Code"
+                    className="w-52 h-52 block"
+                  />
+                </div>
+                <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>
+                  Keep this private — it contains your Gemini API key. Click "Hide QR Code" when done.
+                </p>
+              </div>
+            )}
+          </section>
+
+          <div className="voice-scope">
+            <VoiceSettingsView
+              activeTab={voiceTab}
+              onTabChange={setVoiceTab}
+              onApiKeyChange={() => {}}
+            />
+          </div>
         </div>
       )}
 

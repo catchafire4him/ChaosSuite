@@ -421,6 +421,7 @@ pub fn run() {
             voice::commands::voice_has_api_key,
             voice::commands::voice_set_api_key,
             voice::commands::voice_clear_api_key,
+            voice::commands::voice_get_pairing_payload,
             // Network module commands
             net::commands::net_get_snapshot,
             net::commands::net_run_speed_test,

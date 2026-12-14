@@ -50,10 +50,16 @@ $sigPath = "$installerPath.sig"
 if (-not (Test-Path $installerPath)) { throw "Installer not found: $installerPath" }
 if (-not (Test-Path $sigPath)) { throw "Signature not found: $sigPath" }
 
-$signature = (Get-Content $sigPath -Raw).Trim()
-$encodedName = [System.Uri]::EscapeDataString($installerName)
-$downloadUrl = "https://github.com/$Repo/releases/download/v$Version/$encodedName"
+Write-Host "Publishing GitHub Release v$Version to $Repo..." -ForegroundColor Cyan
+gh release create "v$Version" $installerPath $sigPath --repo $Repo --title "Chaos Suite v$Version" --notes $Notes
+if ($LASTEXITCODE -ne 0) { throw "gh release create failed" }
 
+# Query exact GitHub asset URL (GitHub normalizes spaces to dots in release filenames)
+$assets = (gh release view "v$Version" --repo $Repo --json assets | ConvertFrom-Json).assets
+$exeAsset = $assets | Where-Object { $_.name -like "*.exe" } | Select-Object -First 1
+$downloadUrl = $exeAsset.url
+
+$signature = (Get-Content $sigPath -Raw).Trim()
 $latest = @{
     version = $Version
     notes = $Notes
@@ -69,8 +75,7 @@ $latest = @{
 $latestPath = Join-Path $Root "latest.json"
 $latest | ConvertTo-Json -Depth 5 | Set-Content -Path $latestPath -Encoding UTF8
 
-Write-Host "Publishing GitHub Release v$Version to $Repo..." -ForegroundColor Cyan
-gh release create "v$Version" $installerPath $sigPath $latestPath --repo $Repo --title "Chaos Suite v$Version" --notes $Notes
-if ($LASTEXITCODE -ne 0) { throw "gh release create failed" }
+gh release upload "v$Version" $latestPath --repo $Repo --clobber
+if ($LASTEXITCODE -ne 0) { throw "gh release upload latest.json failed" }
 
 Write-Host "Published Chaos Suite v$Version! All installed copies can now click Update." -ForegroundColor Green

@@ -305,10 +305,13 @@ export default function ClipPalette({ embedded = false }: { embedded?: boolean }
       }
       style={{
         backgroundColor: embedded ? "var(--bg-app)" : "var(--bg-surface)",
-        borderColor: embedded ? "transparent" : "var(--border-strong)",
+        borderColor: embedded ? "transparent" : "rgba(6, 182, 212, 0.4)",
         color: "var(--text-primary)",
       }}
     >
+      {!embedded && (
+        <div className="h-[2px] w-full shrink-0 bg-gradient-to-r from-pink-500 via-orange-400 to-cyan-400" />
+      )}
       <SearchHeader
         embedded={embedded}
         searchInputRef={searchInputRef}

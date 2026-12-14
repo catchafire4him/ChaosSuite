@@ -78,11 +78,12 @@ export function Overlay() {
   return (
     <div className="voice-overlay-root">
       <div className="pill" data-state={status.state}>
-        <span className="dot" />
-
         <div className="body">
           <div className="label-row">
-            <div className="label">{labelFor(status)}</div>
+            <div className="label-group">
+              <span className="dot" />
+              <div className="label">{labelFor(status)}</div>
+            </div>
             {timing && (
               <span className="elapsed" aria-label="Elapsed recording time">
                 {formatElapsed(elapsedSec)}

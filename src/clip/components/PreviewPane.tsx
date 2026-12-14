@@ -266,7 +266,7 @@ export const PreviewPane: React.FC<PreviewPaneProps> = ({
                 backgroundColor: "var(--bg-elevated)",
               }}
             >
-              <div className="text-xs font-mono text-sky-400 break-all">
+              <div className="text-xs font-mono text-cyan-400 break-all">
                 {displayText}
               </div>
               <div className="flex items-center gap-2 pt-2">
@@ -457,11 +457,11 @@ export const PreviewPane: React.FC<PreviewPaneProps> = ({
             }}
             title="Assign to Pinboard / Collection"
           >
-            <option value="" className="bg-zinc-900 text-[var(--text-primary)]">
+            <option value="" className="bg-[#101320] text-[var(--text-primary)]">
               No Pinboard
             </option>
             {collections.map((c) => (
-              <option key={c.id} value={c.id} className="bg-zinc-900 text-[var(--text-primary)]">
+              <option key={c.id} value={c.id} className="bg-[#101320] text-[var(--text-primary)]">
                 {c.name}
               </option>
             ))}

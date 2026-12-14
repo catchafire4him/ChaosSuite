@@ -74,7 +74,7 @@ export function PinWindow({ captureId }: { captureId: string }) {
           value={opacity}
           onChange={(e) => setOpacity(Number(e.target.value))}
           title="Opacity (or Alt+Scroll)"
-          className="w-14 accent-indigo-400 cursor-pointer"
+          className="w-14 accent-cyan-400 cursor-pointer"
         />
         <button
           onClick={() => api.copyCaptureToClipboard(captureId)}

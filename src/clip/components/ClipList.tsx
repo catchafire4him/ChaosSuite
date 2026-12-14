@@ -95,7 +95,7 @@ export const ClipList: React.FC<ClipListProps> = ({
                 />
               ) : (
                 <div className="w-8 h-8 rounded-md bg-white/6 flex items-center justify-center text-[var(--text-secondary)]">
-                  {clip.clip_type === "link" && <Link2 className="w-4 h-4 text-sky-400" />}
+                  {clip.clip_type === "link" && <Link2 className="w-4 h-4 text-cyan-400" />}
                   {clip.clip_type === "code" && <Code2 className="w-4 h-4 text-emerald-400" />}
                   {clip.clip_type === "html" && <FileCode2 className="w-4 h-4 text-orange-400" />}
                   {clip.clip_type === "files" && <FolderOpen className="w-4 h-4 text-amber-400" />}

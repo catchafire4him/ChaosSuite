@@ -121,10 +121,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   color: "var(--text-primary)",
                 }}
               >
-                <option value={500} className="bg-zinc-900">500 items</option>
-                <option value={1000} className="bg-zinc-900">1,000 items</option>
-                <option value={5000} className="bg-zinc-900">5,000 items</option>
-                <option value={0} className="bg-zinc-900">Unlimited</option>
+                <option value={500} className="bg-[#101320]">500 items</option>
+                <option value={1000} className="bg-[#101320]">1,000 items</option>
+                <option value={5000} className="bg-[#101320]">5,000 items</option>
+                <option value={0} className="bg-[#101320]">Unlimited</option>
               </select>
             </label>
 
@@ -144,9 +144,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   color: "var(--text-primary)",
                 }}
               >
-                <option value="dark" className="bg-zinc-900">Dark</option>
-                <option value="light" className="bg-zinc-900">Light</option>
-                <option value="system" className="bg-zinc-900">System</option>
+                <option value="dark" className="bg-[#101320]">Dark</option>
+                <option value="light" className="bg-[#101320]">Light</option>
+                <option value="system" className="bg-[#101320]">System</option>
               </select>
             </label>
           </div>

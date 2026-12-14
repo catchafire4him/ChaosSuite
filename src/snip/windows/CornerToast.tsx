@@ -156,7 +156,7 @@ export function CornerToast({ captureId }: { captureId: string }) {
           <button
             onClick={() => item && api.openEditor(item.id)}
             title="Markup & Annotate"
-            className="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-[var(--accent-hover)]/35 text-indigo-300 transition text-[10px] font-medium"
+            className="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/35 text-orange-300 transition text-[10px] font-medium"
           >
             <Pencil className="w-3.5 h-3.5" />
             Markup

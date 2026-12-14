@@ -336,7 +336,7 @@ export function HistoryHub() {
                     onChange={(e) =>
                       handleSaveSettings({ ...settings, auto_copy: e.target.checked })
                     }
-                    className="accent-indigo-500 w-4 h-4"
+                    className="accent-cyan-500 w-4 h-4"
                   />
                 </label>
 
@@ -351,7 +351,7 @@ export function HistoryHub() {
                         open_editor_immediately: e.target.checked,
                       })
                     }
-                    className="accent-indigo-500 w-4 h-4"
+                    className="accent-cyan-500 w-4 h-4"
                   />
                 </label>
 
@@ -363,7 +363,7 @@ export function HistoryHub() {
                     onChange={(e) =>
                       handleSaveSettings({ ...settings, auto_save: e.target.checked })
                     }
-                    className="accent-indigo-500 w-4 h-4"
+                    className="accent-cyan-500 w-4 h-4"
                   />
                 </label>
 
@@ -411,7 +411,7 @@ export function HistoryHub() {
                     onChange={(e) =>
                       handleSaveSettings({ ...settings, launch_at_startup: e.target.checked })
                     }
-                    className="accent-indigo-500 w-4 h-4"
+                    className="accent-cyan-500 w-4 h-4"
                   />
                 </label>
               </section>

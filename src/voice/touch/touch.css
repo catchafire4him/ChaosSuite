@@ -16,11 +16,11 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: rgba(28, 31, 36, 0.82);
+  background: rgba(9, 11, 18, 0.9);
   box-shadow:
-    0 6px 20px rgba(0, 0, 0, 0.45),
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.1);
-  color: #c8ced6;
+    0 6px 22px rgba(0, 0, 0, 0.52),
+    inset 0 0 0 1.5px rgba(6, 182, 212, 0.65);
+  color: #22d3ee;
   cursor: pointer;
   /* Dimmed at rest so it sits quietly over whatever is underneath, and full
      strength the moment it is doing something. */
@@ -48,18 +48,27 @@
 }
 
 .touch.recording {
-  background: rgba(70, 26, 28, 0.94);
-  color: #ff9ea1;
+  background: rgba(38, 12, 28, 0.95);
+  box-shadow:
+    0 6px 24px rgba(236, 72, 153, 0.35),
+    inset 0 0 0 1.5px rgba(236, 72, 153, 0.85);
+  color: #f472b6;
 }
 
 .touch.working {
-  background: rgba(54, 42, 24, 0.94);
-  color: #ffd479;
+  background: rgba(9, 24, 34, 0.95);
+  box-shadow:
+    0 6px 24px rgba(6, 182, 212, 0.3),
+    inset 0 0 0 1.5px rgba(6, 182, 212, 0.85);
+  color: #22d3ee;
 }
 
 .touch.failed {
-  background: rgba(70, 26, 28, 0.94);
-  color: #ff9ea1;
+  background: rgba(48, 12, 22, 0.95);
+  box-shadow:
+    0 6px 22px rgba(244, 63, 94, 0.3),
+    inset 0 0 0 1.5px rgba(244, 63, 94, 0.75);
+  color: #fb7185;
 }
 
 .touch.dragging {
@@ -68,8 +77,9 @@
 
 /* Over the dismiss target: says what letting go would do. */
 .touch.doomed {
-  background: rgba(70, 26, 28, 0.96);
-  color: #ff9ea1;
+  background: rgba(48, 12, 22, 0.96);
+  box-shadow: inset 0 0 0 1.5px rgba(244, 63, 94, 0.85);
+  color: #fb7185;
   transform: scale(0.88);
 }
 
@@ -120,12 +130,12 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  color: #ff9ea1;
+  color: #fb7185;
   background: radial-gradient(
     circle at center,
-    rgba(70, 26, 28, 0.9) 0%,
-    rgba(70, 26, 28, 0.72) 58%,
-    rgba(70, 26, 28, 0) 70%
+    rgba(48, 12, 22, 0.92) 0%,
+    rgba(48, 12, 22, 0.72) 58%,
+    rgba(48, 12, 22, 0) 70%
   );
   animation: rise 160ms ease-out;
 }

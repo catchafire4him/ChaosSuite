@@ -264,11 +264,11 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
           }}
           title="Filter by source application"
         >
-          <option value="all" className="bg-zinc-900 text-[var(--text-primary)]">
+          <option value="all" className="bg-[#101320] text-[var(--text-primary)]">
             All Apps
           </option>
           {sourceApps.map((app) => (
-            <option key={app} value={app} className="bg-zinc-900 text-[var(--text-primary)]">
+            <option key={app} value={app} className="bg-[#101320] text-[var(--text-primary)]">
               {app}
             </option>
           ))}

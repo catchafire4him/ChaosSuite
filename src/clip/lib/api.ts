@@ -59,9 +59,26 @@ export const api = {
   setCapturePaused: (paused: boolean) =>
     invoke<boolean>("clip_set_capture_paused", { paused }),
   getCapturePaused: () => invoke<boolean>("clip_get_capture_paused"),
+  getWindowPinned: undefined,
   setWindowPinned: (pinned: boolean) =>
     invoke<boolean>("clip_set_window_pinned", { pinned }),
   hideWindow: () => invoke<void>("clip_hide_window"),
+  getSyncStatus: () =>
+    invoke<{
+      enabled: boolean;
+      connectedClients: number;
+      lanIp: string | null;
+      port: number;
+      pcName: string;
+    }>("clip_sync_get_status"),
+  setSyncEnabled: (enabled: boolean) =>
+    invoke<{
+      enabled: boolean;
+      connectedClients: number;
+      lanIp: string | null;
+      port: number;
+      pcName: string;
+    }>("clip_sync_set_enabled", { enabled }),
 };
 
 export function toAssetUrl(path: string | null): string | null {

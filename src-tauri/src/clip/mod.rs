@@ -2,6 +2,7 @@ pub mod clipboard;
 pub mod commands;
 pub mod db;
 pub mod paste_stack;
+pub mod sync;
 
 use clipboard::{monitor, paste};
 use commands::ClipState;

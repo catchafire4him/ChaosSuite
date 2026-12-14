@@ -106,6 +106,16 @@ pub fn clip_get_source_apps(state: State<'_, ClipState>) -> Result<Vec<String>, 
 }
 
 #[tauri::command]
+pub fn clip_sync_get_status() -> crate::clip::sync::ClipSyncStatus {
+    crate::clip::sync::get_sync_status()
+}
+
+#[tauri::command]
+pub fn clip_sync_set_enabled(app: AppHandle, enabled: bool) -> crate::clip::sync::ClipSyncStatus {
+    crate::clip::sync::set_sync_enabled(&app, enabled)
+}
+
+#[tauri::command]
 pub fn clip_get_image_bytes(
     state: State<'_, ClipState>,
     id: i64,

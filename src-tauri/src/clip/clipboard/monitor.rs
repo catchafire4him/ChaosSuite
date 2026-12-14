@@ -166,6 +166,7 @@ fn handle_clipboard_update() {
     };
 
     let _ = ctx.app.emit("clip-added", &saved_clip);
+    crate::clip::sync::broadcast_clip(&saved_clip);
 
     // Enqueue into Paste Stack if enabled
     if let Ok(mut stack) = ctx.paste_stack.lock() {

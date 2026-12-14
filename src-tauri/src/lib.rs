@@ -336,6 +336,8 @@ pub fn run() {
             clip::commands::clip_assign_collection,
             clip::commands::clip_get_source_apps,
             clip::commands::clip_run_ocr_on_clip,
+            clip::commands::clip_sync_get_status,
+            clip::commands::clip_sync_set_enabled,
             clip::commands::clip_get_image_bytes,
             clip::commands::clip_save_image_as,
             clip::commands::clip_get_paste_stack,
@@ -451,6 +453,7 @@ pub fn run() {
                 Arc::clone(&clip_db),
                 Arc::clone(&paste_stack),
             );
+            clip::sync::start_sync_server(app_handle.clone(), Arc::clone(&clip_db));
 
             // Register hotkeys for all enabled modules
             re_register_all_hotkeys(&app_handle);

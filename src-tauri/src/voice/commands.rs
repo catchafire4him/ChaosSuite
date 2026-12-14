@@ -662,12 +662,17 @@ pub fn voice_clear_api_key() -> CmdResult<()> {
 
 #[tauri::command]
 pub fn voice_get_pairing_payload() -> Result<String, String> {
-    let key = secrets::get_api_key()
-        .ok_or_else(|| "No Gemini API key set. Save a key below first.".to_string())?;
+    let key = secrets::get_api_key().unwrap_or_default();
+    let sync = crate::clip::sync::get_sync_status();
+    let sync_token = crate::clip::sync::get_or_create_token();
     let payload = serde_json::json!({
         "app": "chaos-voice",
-        "v": 1,
+        "v": 2,
         "apiKey": key,
+        "syncHost": sync.lan_ip.unwrap_or_default(),
+        "syncPort": sync.port,
+        "syncToken": sync_token,
+        "pcName": sync.pc_name,
     });
     serde_json::to_string(&payload).map_err(|e| e.to_string())
 }

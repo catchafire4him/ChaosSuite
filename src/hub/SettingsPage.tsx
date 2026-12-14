@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { listen } from "@tauri-apps/api/event";
 import {
   AlertTriangle,
   Camera,
@@ -8,6 +9,7 @@ import {
   Mic,
   QrCode,
   RefreshCw,
+  Smartphone,
 } from "lucide-react";
 import QRCode from "qrcode";
 import {
@@ -60,6 +62,13 @@ export function SettingsPage({ settings, onUpdateSettings }: Props) {
 
   const [pairingQrUrl, setPairingQrUrl] = useState<string | null>(null);
   const [pairingError, setPairingError] = useState<string | null>(null);
+  const [syncStatus, setSyncStatus] = useState<{
+    enabled: boolean;
+    connectedClients: number;
+    lanIp: string | null;
+    port: number;
+    pcName: string;
+  } | null>(null);
 
   const refreshConflicts = () => {
     suiteApi.getShortcutConflicts().then(setConflicts).catch(() => {});
@@ -70,8 +79,19 @@ export function SettingsPage({ settings, onUpdateSettings }: Props) {
     getCurrentAppVersion().then(setAppVersion).catch(() => {});
     suiteApi.getDataDir().then(setDataDir).catch(() => {});
     clipApi.getSettings().then(setClipSettings).catch(() => {});
+    clipApi.getSyncStatus().then(setSyncStatus).catch(() => {});
     snipApi.getSettings().then(setSnipSettings).catch(() => {});
     voiceApi.getSettings().then(setVoiceSettings).catch(() => {});
+    const unlisten = listen<{
+      enabled: boolean;
+      connectedClients: number;
+      lanIp: string | null;
+      port: number;
+      pcName: string;
+    }>("clip-sync-status", (e) => setSyncStatus(e.payload));
+    return () => {
+      unlisten.then((fn) => fn()).catch(() => {});
+    };
   }, [settings]);
 
   const handleCheckUpdates = async () => {
@@ -554,9 +574,9 @@ export function SettingsPage({ settings, onUpdateSettings }: Props) {
 
       {tab === "voice" && (
         <div className="space-y-5">
-          {/* Android QR Pairing Card */}
+          {/* Android QR Pairing & Wi-Fi Clipboard Sync Card */}
           <section
-            className="rounded-xl p-5 border space-y-3"
+            className="rounded-xl p-5 border space-y-4"
             style={{
               background: "var(--bg-surface)",
               borderColor: "var(--border-subtle)",
@@ -565,11 +585,11 @@ export function SettingsPage({ settings, onUpdateSettings }: Props) {
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div>
                 <div className="flex items-center gap-2 text-sm font-semibold">
-                  <QrCode className="w-4 h-4" style={{ color: "var(--accent)" }} />
-                  Pair Android Phone (Chaos Voice)
+                  <Smartphone className="w-4 h-4" style={{ color: "var(--accent)" }} />
+                  Pair Android Phone (Voice + Wi-Fi Clipboard Sync)
                 </div>
                 <p className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
-                  Scan this QR code from the Chaos Voice Android app to securely transfer your Gemini API key without typing it.
+                  Scan this QR code from the Chaos Suite Android app to pair your Gemini API key and enable instant two-way text &amp; image clipboard sync over your home Wi-Fi.
                 </p>
               </div>
               <button
@@ -602,6 +622,57 @@ export function SettingsPage({ settings, onUpdateSettings }: Props) {
               </button>
             </div>
 
+            {syncStatus && (
+              <div
+                className="flex items-center justify-between flex-wrap gap-3 px-3.5 py-2.5 rounded-lg border text-xs"
+                style={{
+                  background: "var(--bg-elevated)",
+                  borderColor: "var(--border-subtle)",
+                }}
+              >
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    style={{
+                      background: !syncStatus.enabled
+                        ? "var(--text-muted)"
+                        : syncStatus.connectedClients > 0
+                        ? "var(--ok)"
+                        : "var(--accent)",
+                    }}
+                  />
+                  <div>
+                    <div className="font-medium">
+                      {!syncStatus.enabled
+                        ? "Wi-Fi Clipboard Sync Paused"
+                        : syncStatus.connectedClients > 0
+                        ? `${syncStatus.connectedClients} Android ${syncStatus.connectedClients === 1 ? "phone" : "phones"} connected`
+                        : "Ready on local Wi-Fi"}
+                    </div>
+                    <div className="text-[11px]" style={{ color: "var(--text-muted)" }}>
+                      {syncStatus.lanIp
+                        ? `${syncStatus.pcName} • ${syncStatus.lanIp}:${syncStatus.port}`
+                        : "No active Wi-Fi/LAN IP detected"}
+                    </div>
+                  </div>
+                </div>
+                <label className="inline-flex items-center gap-2 cursor-pointer select-none">
+                  <span style={{ color: "var(--text-secondary)" }}>
+                    {syncStatus.enabled ? "Sync On" : "Sync Off"}
+                  </span>
+                  <input
+                    type="checkbox"
+                    checked={syncStatus.enabled}
+                    onChange={async (e) => {
+                      const updated = await clipApi.setSyncEnabled(e.target.checked);
+                      setSyncStatus(updated);
+                    }}
+                    className="accent-cyan-500 w-4 h-4 cursor-pointer"
+                  />
+                </label>
+              </div>
+            )}
+
             {pairingError && (
               <p className="text-xs" style={{ color: "var(--danger)" }}>
                 {pairingError}
@@ -613,12 +684,12 @@ export function SettingsPage({ settings, onUpdateSettings }: Props) {
                 <div className="p-3 rounded-xl bg-white inline-block shadow-sm">
                   <img
                     src={pairingQrUrl}
-                    alt="Chaos Voice Pairing QR Code"
+                    alt="Chaos Suite Pairing QR Code"
                     className="w-52 h-52 block"
                   />
                 </div>
                 <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>
-                  Keep this private — it contains your Gemini API key. Click "Hide QR Code" when done.
+                  Keep this private — it contains your Gemini API key and Wi-Fi sync token. Click "Hide QR Code" when done.
                 </p>
               </div>
             )}

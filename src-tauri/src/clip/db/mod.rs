@@ -318,9 +318,14 @@ impl Db {
         };
 
         if let Some(ref fts) = fts_query {
-            sql.push_str(" INNER JOIN clips_fts f ON f.rowid = c.id");
-            conditions.push("clips_fts MATCH ?".to_string());
+            let pattern = format!("%{}%", search_trimmed);
+            conditions.push(
+                "(c.id IN (SELECT rowid FROM clips_fts WHERE clips_fts MATCH ?) OR c.content_text LIKE ? OR c.ocr_text LIKE ? OR c.source_app LIKE ? OR c.file_paths_json LIKE ?)".to_string(),
+            );
             values.push(Value::Text(fts.clone()));
+            for _ in 0..4 {
+                values.push(Value::Text(pattern.clone()));
+            }
         } else if !search_trimmed.is_empty() {
             let pattern = format!("%{}%", search_trimmed);
             conditions.push(
@@ -690,6 +695,14 @@ mod tests {
             ..Default::default()
         }).unwrap();
         assert_eq!(res_hex.len(), 1);
+
+        // Mid-word substring search (e.g. "gmail" inside an email or "4829" inside an ID)
+        db.upsert_clip(text_clip("contact: john@gmail.com", "h4", "Mail"), 100).unwrap();
+        let res_sub = db.query_clips(ClipQuery {
+            search: Some("gmail".to_string()),
+            ..Default::default()
+        }).unwrap();
+        assert_eq!(res_sub.len(), 1);
     }
 
     #[test]

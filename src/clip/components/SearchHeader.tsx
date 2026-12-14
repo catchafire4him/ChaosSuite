@@ -20,9 +20,11 @@ import clsx from "clsx";
 import type { Collection, PasteStackSnapshot } from "../types";
 
 interface SearchHeaderProps {
+  embedded?: boolean;
   searchInputRef: React.RefObject<HTMLInputElement | null>;
   search: string;
   onSearchChange: (val: string) => void;
+  resultCount?: number;
   activeType: string;
   onTypeChange: (val: string) => void;
   pinnedOnly: boolean;
@@ -54,9 +56,11 @@ const FILTER_PILLS = [
 ];
 
 export const SearchHeader: React.FC<SearchHeaderProps> = ({
+  embedded = false,
   searchInputRef,
   search,
   onSearchChange,
+  resultCount,
   activeType,
   onTypeChange,
   pinnedOnly,
@@ -81,30 +85,67 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
       className="flex flex-col border-b"
       style={{ borderColor: "var(--border-subtle)" }}
     >
-      {/* Top draggable search bar */}
+      {/* Top search bar */}
       <div
-        data-tauri-drag-region
+        {...(!embedded ? { "data-tauri-drag-region": true } : {})}
         className="flex items-center gap-2.5 px-4 py-3"
       >
-        <Search className="w-4 h-4 shrink-0 text-cyan-400" />
-        <input
-          ref={searchInputRef}
-          type="text"
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search clipboard history, OCR image text, apps..."
-          className="flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--text-muted)]"
-          style={{ color: "var(--text-primary)" }}
-        />
-        {search && (
-          <button
-            onClick={() => onSearchChange("")}
-            className="p-1 rounded-md hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition"
-            title="Clear search"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        )}
+        <div
+          onClick={() => searchInputRef.current?.focus()}
+          className="flex-1 flex items-center gap-2.5 px-3 py-2 rounded-xl border transition-all cursor-text focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-500/20"
+          style={{
+            background: "var(--bg-elevated)",
+            borderColor: search ? "var(--accent)" : "var(--border-strong)",
+          }}
+        >
+          <Search className="w-4 h-4 shrink-0 text-cyan-400" />
+          <input
+            ref={searchInputRef}
+            type="text"
+            value={search}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="Search clipboard history, OCR image text, apps..."
+            className="flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--text-muted)]"
+            style={{ color: "var(--text-primary)" }}
+          />
+          {search ? (
+            <div className="flex items-center gap-1.5 shrink-0">
+              {typeof resultCount === "number" && (
+                <span
+                  className="text-[11px] font-medium px-1.5 py-0.5 rounded-md"
+                  style={{
+                    background: "var(--accent-soft)",
+                    color: "var(--accent)",
+                  }}
+                >
+                  {resultCount} {resultCount === 1 ? "match" : "matches"}
+                </span>
+              )}
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSearchChange("");
+                  searchInputRef.current?.focus();
+                }}
+                className="p-1 rounded-md hover:bg-white/10 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer"
+                title="Clear search (Esc)"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ) : (
+            <kbd
+              className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium rounded border shrink-0 select-none"
+              style={{
+                borderColor: "var(--border-subtle)",
+                color: "var(--text-muted)",
+                background: "var(--bg-surface)",
+              }}
+            >
+              Ctrl+F
+            </kbd>
+          )}
+        </div>
 
         {/* Quick controls */}
         <div className="flex items-center gap-1 pl-2 border-l" style={{ borderColor: "var(--border-subtle)" }}>

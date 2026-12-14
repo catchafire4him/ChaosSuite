@@ -180,7 +180,14 @@ export default function ClipPalette({ embedded = false }: { embedded?: boolean }
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (settingsOpen || collectionModalOpen) {
-        if (e.key === "Escape") {
+        if (e.ctrlKey && e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        searchInputRef.current?.select();
+        return;
+      }
+
+      if (e.key === "Escape") {
           setSettingsOpen(false);
           setCollectionModalOpen(false);
         }
@@ -192,6 +199,13 @@ export default function ClipPalette({ embedded = false }: { embedded?: boolean }
           e.preventDefault();
           setQuickLookClip(null);
         }
+        return;
+      }
+
+      if (e.ctrlKey && e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        searchInputRef.current?.select();
         return;
       }
 
@@ -296,9 +310,11 @@ export default function ClipPalette({ embedded = false }: { embedded?: boolean }
       }}
     >
       <SearchHeader
+        embedded={embedded}
         searchInputRef={searchInputRef}
         search={search}
         onSearchChange={setSearch}
+        resultCount={clips.length}
         activeType={activeType}
         onTypeChange={setActiveType}
         pinnedOnly={pinnedOnly}
@@ -384,6 +400,7 @@ export default function ClipPalette({ embedded = false }: { embedded?: boolean }
         }}
       >
         <div className="flex items-center gap-3">
+          <span>⌃F Search</span>
           <span>↑↓ Navigate</span>
           <span>↵ Paste</span>
           <span>⇧↵ Plain Text</span>

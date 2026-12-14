@@ -454,6 +454,15 @@ pub fn run() {
             // Register hotkeys for all enabled modules
             re_register_all_hotkeys(&app_handle);
 
+            // Explicitly apply the latest embedded icon to the Hub window so the Windows
+            // taskbar always shows the updated Chaos Suite logo (bypassing stale icon caches).
+            if let (Some(hub), Some(icon)) = (
+                app.get_webview_window("hub"),
+                app.default_window_icon(),
+            ) {
+                let _ = hub.set_icon(icon.clone());
+            }
+
             // Build unified system tray
             if let Err(e) = core::tray::build_tray(&app_handle) {
                 crate::logln!("[tray] failed to build tray icon: {e}");

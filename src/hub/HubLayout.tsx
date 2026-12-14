@@ -7,6 +7,7 @@ import {
   FileText,
   Settings,
   Sparkles,
+  Wifi,
 } from "lucide-react";
 import { suiteApi, type SuiteSettings } from "../lib/suiteApi";
 import {
@@ -18,6 +19,7 @@ import { OverviewPage } from "./OverviewPage";
 import { SettingsPage } from "./SettingsPage";
 import ClipPalette from "../clip/ClipPalette";
 import { HistoryHub } from "../snip/windows/HistoryHub";
+import { NetworkView } from "../net/NetworkView";
 import { DictationView } from "../voice/routes/Dictation";
 import { Notes } from "../voice/routes/Notes";
 import {
@@ -35,6 +37,7 @@ export type HubSection =
   | "screenshots"
   | "dictation"
   | "notes"
+  | "network"
   | "settings";
 
 export function HubLayout() {
@@ -116,6 +119,12 @@ export function HubLayout() {
       label: "Voice Notes",
       icon: FileText,
       visible: settings?.modules.voice ?? true,
+    },
+    {
+      id: "network",
+      label: "Network",
+      icon: Wifi,
+      visible: settings?.modules.net ?? true,
     },
     { id: "settings", label: "Settings", icon: Settings, visible: true },
   ];
@@ -321,6 +330,7 @@ export function HubLayout() {
             <Notes />
           </div>
         )}
+        {section === "network" && <NetworkView />}
         {section === "settings" && settings && (
           <SettingsPage settings={settings} onUpdateSettings={updateSettings} />
         )}

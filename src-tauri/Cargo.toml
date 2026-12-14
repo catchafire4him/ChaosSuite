@@ -1,6 +1,6 @@
 [package]
 name = "chaos-suite"
-version = "1.0.0"
+version = "1.1.0"
 description = "Chaos Suite - Modular Windows utility suite combining Clipboard, Screenshots, and Voice Dictation"
 authors = ["Chaos Suite"]
 edition = "2021"

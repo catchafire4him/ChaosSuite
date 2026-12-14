@@ -10,6 +10,8 @@ pub struct ModuleToggles {
     pub snip: bool,
     #[serde(default = "default_true")]
     pub voice: bool,
+    #[serde(default = "default_true")]
+    pub net: bool,
 }
 
 fn default_true() -> bool {
@@ -22,6 +24,7 @@ impl Default for ModuleToggles {
             clip: true,
             snip: true,
             voice: true,
+            net: true,
         }
     }
 }

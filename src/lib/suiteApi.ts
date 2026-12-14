@@ -6,6 +6,7 @@ export interface ModuleToggles {
   clip: boolean;
   snip: boolean;
   voice: boolean;
+  net: boolean;
 }
 
 export interface SuiteSettings {

@@ -16,23 +16,25 @@ if (-not (Test-Path $KeyPath)) {
 
 Write-Host "Bumping Chaos Suite to v$Version..." -ForegroundColor Cyan
 
+$utf8NoBom = New-Object System.Text.UTF8Encoding $false
+
 # 1. Update package.json
 $pkgPath = Join-Path $Root "package.json"
 $pkg = Get-Content $pkgPath -Raw | ConvertFrom-Json
 $pkg.version = $Version
-$pkg | ConvertTo-Json -Depth 10 | Set-Content -Path $pkgPath -Encoding UTF8
+[System.IO.File]::WriteAllText($pkgPath, ($pkg | ConvertTo-Json -Depth 10), $utf8NoBom)
 
 # 2. Update src-tauri/tauri.conf.json
 $confPath = Join-Path $Root "src-tauri\tauri.conf.json"
 $conf = Get-Content $confPath -Raw | ConvertFrom-Json
 $conf.version = $Version
-$conf | ConvertTo-Json -Depth 10 | Set-Content -Path $confPath -Encoding UTF8
+[System.IO.File]::WriteAllText($confPath, ($conf | ConvertTo-Json -Depth 10), $utf8NoBom)
 
-# 3. Update src-tauri/Cargo.toml
+# 3. Update src-tauri/Cargo.toml (first occurrence only, inside [package])
 $cargoPath = Join-Path $Root "src-tauri\Cargo.toml"
 $cargo = Get-Content $cargoPath -Raw
-$cargo = [regex]::Replace($cargo, '(?m)^version = "[^"]+"', "version = `"$Version`"", 1)
-Set-Content -Path $cargoPath -Value $cargo -NoNewline
+$cargo = ([regex]'(?m)^version = "[^"]+"').Replace($cargo, "version = `"$Version`"", 1)
+[System.IO.File]::WriteAllText($cargoPath, $cargo, $utf8NoBom)
 
 # 4. Build signed NSIS installer
 $env:TAURI_SIGNING_PRIVATE_KEY = (Get-Content $KeyPath -Raw).Trim()
@@ -73,7 +75,7 @@ $latest = @{
 }
 
 $latestPath = Join-Path $Root "latest.json"
-$latest | ConvertTo-Json -Depth 5 | Set-Content -Path $latestPath -Encoding UTF8
+[System.IO.File]::WriteAllText($latestPath, ($latest | ConvertTo-Json -Depth 5), $utf8NoBom)
 
 gh release upload "v$Version" $latestPath --repo $Repo --clobber
 if ($LASTEXITCODE -ne 0) { throw "gh release upload latest.json failed" }

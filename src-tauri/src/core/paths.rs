@@ -31,6 +31,12 @@ pub fn voice_dir() -> PathBuf {
     dir
 }
 
+pub fn net_dir() -> PathBuf {
+    let dir = root_dir().join("net");
+    let _ = fs::create_dir_all(&dir);
+    dir
+}
+
 pub fn logs_dir() -> PathBuf {
     let dir = root_dir().join("logs");
     let _ = fs::create_dir_all(&dir);

@@ -5,6 +5,7 @@ import {
   Download,
   Mic,
   CheckCircle2,
+  Wifi,
   X,
 } from "lucide-react";
 import {
@@ -54,7 +55,7 @@ export function OverviewPage({
     await onUpdateSettings({ ...settings, import_dismissed: true });
   };
 
-  const toggleModule = async (key: "clip" | "snip" | "voice") => {
+  const toggleModule = async (key: "clip" | "snip" | "voice" | "net") => {
     await onUpdateSettings({
       ...settings,
       modules: {
@@ -146,7 +147,7 @@ export function OverviewPage({
       )}
 
       {/* Module Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Clipboard */}
         <div
           className="rounded-xl p-4 border flex flex-col justify-between gap-4"
@@ -277,6 +278,44 @@ export function OverviewPage({
             }}
           >
             Open Dictation
+          </button>
+        </div>
+
+        {/* Network */}
+        <div
+          className="rounded-xl p-4 border flex flex-col justify-between gap-4"
+          style={{
+            background: "var(--bg-surface)",
+            borderColor: "var(--border-subtle)",
+          }}
+        >
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 font-semibold text-sm">
+                <Wifi className="w-4 h-4" style={{ color: "var(--accent)" }} />
+                Network
+              </div>
+              <input
+                type="checkbox"
+                checked={settings.modules.net}
+                onChange={() => toggleModule("net")}
+                className="w-4 h-4 accent-blue-500 cursor-pointer"
+              />
+            </div>
+            <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
+              Plain-English network health, Wi-Fi & Ethernet slow-speed diagnostics, speed test, and connected devices.
+            </p>
+          </div>
+          <button
+            disabled={!settings.modules.net}
+            onClick={() => onNavigate("network")}
+            className="w-full py-1.5 rounded-lg text-xs font-medium border cursor-pointer disabled:opacity-40"
+            style={{
+              background: "var(--bg-elevated)",
+              borderColor: "var(--border-subtle)",
+            }}
+          >
+            Open Network
           </button>
         </div>
       </div>

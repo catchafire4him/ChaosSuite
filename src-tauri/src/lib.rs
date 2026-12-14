@@ -1,5 +1,6 @@
 pub mod clip;
 pub mod core;
+pub mod net;
 pub mod snip;
 pub mod voice;
 
@@ -291,6 +292,11 @@ pub fn run() {
         voice_warning,
     ));
 
+    let net_db = Arc::new(net::db::NetDb::init().expect("Failed to initialize Chaos Suite network DB"));
+    let net_state = net::NetState {
+        db: Arc::clone(&net_db),
+    };
+
     tauri::Builder::default()
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .plugin(tauri_plugin_autostart::init(
@@ -304,6 +310,7 @@ pub fn run() {
         .manage(suite_state)
         .manage(clip_state)
         .manage(snip_state)
+        .manage(net_state)
         .manage(Arc::clone(&voice_state))
         .invoke_handler(tauri::generate_handler![
             // Suite core commands
@@ -414,6 +421,18 @@ pub fn run() {
             voice::commands::voice_has_api_key,
             voice::commands::voice_set_api_key,
             voice::commands::voice_clear_api_key,
+            // Network module commands
+            net::commands::net_get_snapshot,
+            net::commands::net_run_speed_test,
+            net::commands::net_list_speed_tests,
+            net::commands::net_scan_devices,
+            net::commands::net_list_devices,
+            net::commands::net_set_device_nickname,
+            net::commands::net_list_active_apps,
+            net::commands::net_get_plan,
+            net::commands::net_set_plan,
+            net::commands::net_flush_dns,
+            net::commands::net_copy_support_summary,
         ])
         .setup(move |app| {
             let app_handle = app.handle().clone();

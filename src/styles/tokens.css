@@ -1,0 +1,45 @@
+:root {
+  --bg-app: #0f1117;
+  --bg-surface: rgba(22, 24, 31, 0.96);
+  --bg-elevated: rgba(31, 34, 43, 0.95);
+  --bg-glass: rgba(20, 22, 28, 0.86);
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-selected: rgba(59, 130, 246, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+}
+
+html.light {
+  --bg-app: #f3f5f9;
+  --bg-surface: rgba(255, 255, 255, 0.97);
+  --bg-elevated: rgba(244, 246, 250, 0.96);
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-hover: rgba(15, 23, 42, 0.05);
+  --bg-selected: rgba(37, 99, 235, 0.13);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.12);
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+}

@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.45);
+}
+
+.glass-pill {
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes slideUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUpIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Sleek thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 140, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 140, 0.45);
+}
+
+/* highlight.js theme adjustments */
+.hljs {
+  background: transparent !important;
+  padding: 0 !important;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in {
+  color: #60a5fa;
+}
+.hljs-string,
+.hljs-attr {
+  color: #34d399;
+}
+.hljs-number,
+.hljs-literal {
+  color: #f59e0b;
+}
+.hljs-comment {
+  color: #71717a;
+  font-style: italic;
+}
+.hljs-title,
+.hljs-function {
+  color: #c084fc;
+}
+html.light .hljs-keyword,
+html.light .hljs-selector-tag,
+html.light .hljs-built_in {
+  color: #2563eb;
+}
+html.light .hljs-string,
+html.light .hljs-attr {
+  color: #059669;
+}
+html.light .hljs-number,
+html.light .hljs-literal {
+  color: #d97706;
+}
+html.light .hljs-title,
+html.light .hljs-function {
+  color: #7c3aed;
+}

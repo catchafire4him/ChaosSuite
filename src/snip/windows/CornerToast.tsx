@@ -156,7 +156,7 @@ export function CornerToast({ captureId }: { captureId: string }) {
           <button
             onClick={() => item && api.openEditor(item.id)}
             title="Markup & Annotate"
-            className="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-[var(--accent-hover)]/35 text-indigo-300 transition text-[10px] font-medium"
+            className="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-[var(--accent-hover)]/35 text-indigo-300 transition text-[10px] font-medium"
           >
             <Pencil className="w-3.5 h-3.5" />
             Markup
@@ -193,7 +193,7 @@ export function CornerToast({ captureId }: { captureId: string }) {
         {/* Auto-dismiss progress bar */}
         <div className="h-0.5 w-full bg-[var(--bg-elevated)]">
           <div
-            className="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-[width] duration-75"
+            className="h-full bg-gradient-to-r from-pink-500 via-orange-400 to-cyan-400 transition-[width] duration-75"
             style={{ width: `${progress}%` }}
           />
         </div>

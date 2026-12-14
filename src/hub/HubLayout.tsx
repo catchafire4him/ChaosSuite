@@ -93,40 +93,46 @@ export function HubLayout() {
     id: HubSection;
     label: string;
     icon: typeof LayoutGrid;
+    color: string;
     visible: boolean;
   }[] = [
-    { id: "overview", label: "Overview", icon: LayoutGrid, visible: true },
+    { id: "overview", label: "Overview", icon: LayoutGrid, color: "var(--accent)", visible: true },
     {
       id: "clipboard",
       label: "Clipboard",
       icon: ClipboardList,
+      color: "var(--accent)",
       visible: settings?.modules.clip ?? true,
     },
     {
       id: "screenshots",
       label: "Screenshots",
       icon: Camera,
+      color: "var(--accent-orange)",
       visible: settings?.modules.snip ?? true,
     },
     {
       id: "dictation",
       label: "Dictation",
       icon: Mic,
+      color: "var(--accent-pink)",
       visible: settings?.modules.voice ?? true,
     },
     {
       id: "notes",
       label: "Voice Notes",
       icon: FileText,
+      color: "var(--accent-pink)",
       visible: settings?.modules.voice ?? true,
     },
     {
       id: "network",
       label: "Network",
       icon: Wifi,
+      color: "var(--accent-violet)",
       visible: settings?.modules.net ?? true,
     },
-    { id: "settings", label: "Settings", icon: Settings, visible: true },
+    { id: "settings", label: "Settings", icon: Settings, color: "var(--accent)", visible: true },
   ];
 
   return (
@@ -174,9 +180,10 @@ export function HubLayout() {
                 <button
                   key={item.id}
                   onClick={() => setSection(item.id)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-left cursor-pointer"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-left cursor-pointer border"
                   style={{
                     background: active ? "var(--bg-selected)" : "transparent",
+                    borderColor: active ? "var(--border-strong)" : "transparent",
                     color: active
                       ? "var(--text-primary)"
                       : "var(--text-secondary)",
@@ -185,7 +192,7 @@ export function HubLayout() {
                   <Icon
                     className="w-4 h-4 shrink-0"
                     style={{
-                      color: active ? "var(--accent)" : "var(--text-muted)",
+                      color: active ? item.color : "var(--text-muted)",
                     }}
                   />
                   <span>{item.label}</span>

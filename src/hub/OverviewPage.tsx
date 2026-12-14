@@ -68,7 +68,7 @@ export function OverviewPage({
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-2xl font-bold tracking-tight bg-gradient-to-r from-pink-500 via-orange-400 to-cyan-400 bg-clip-text text-transparent inline-block">
           Welcome to Chaos Suite
         </h1>
         <p className="text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
@@ -158,18 +158,20 @@ export function OverviewPage({
         >
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-semibold text-sm">
-                <ClipboardList
-                  className="w-4 h-4"
-                  style={{ color: "var(--accent)" }}
-                />
+              <div className="flex items-center gap-2.5 font-semibold text-sm">
+                <span
+                  className="w-7 h-7 rounded-lg flex items-center justify-center"
+                  style={{ background: "var(--accent-soft)", color: "var(--accent)" }}
+                >
+                  <ClipboardList className="w-4 h-4" />
+                </span>
                 Clipboard
               </div>
               <input
                 type="checkbox"
                 checked={settings.modules.clip}
                 onChange={() => toggleModule("clip")}
-                className="w-4 h-4 accent-blue-500 cursor-pointer"
+                className="w-4 h-4 accent-cyan-500 cursor-pointer"
               />
             </div>
             <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
@@ -200,18 +202,20 @@ export function OverviewPage({
         >
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-semibold text-sm">
-                <Camera
-                  className="w-4 h-4"
-                  style={{ color: "var(--accent)" }}
-                />
+              <div className="flex items-center gap-2.5 font-semibold text-sm">
+                <span
+                  className="w-7 h-7 rounded-lg flex items-center justify-center"
+                  style={{ background: "var(--accent-orange-soft)", color: "var(--accent-orange)" }}
+                >
+                  <Camera className="w-4 h-4" />
+                </span>
                 Screenshots
               </div>
               <input
                 type="checkbox"
                 checked={settings.modules.snip}
                 onChange={() => toggleModule("snip")}
-                className="w-4 h-4 accent-blue-500 cursor-pointer"
+                className="w-4 h-4 accent-orange-500 cursor-pointer"
               />
             </div>
             <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
@@ -252,15 +256,20 @@ export function OverviewPage({
         >
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-semibold text-sm">
-                <Mic className="w-4 h-4" style={{ color: "var(--accent)" }} />
+              <div className="flex items-center gap-2.5 font-semibold text-sm">
+                <span
+                  className="w-7 h-7 rounded-lg flex items-center justify-center"
+                  style={{ background: "var(--accent-pink-soft)", color: "var(--accent-pink)" }}
+                >
+                  <Mic className="w-4 h-4" />
+                </span>
                 Voice & Notes
               </div>
               <input
                 type="checkbox"
                 checked={settings.modules.voice}
                 onChange={() => toggleModule("voice")}
-                className="w-4 h-4 accent-blue-500 cursor-pointer"
+                className="w-4 h-4 accent-pink-500 cursor-pointer"
               />
             </div>
             <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
@@ -291,15 +300,20 @@ export function OverviewPage({
         >
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-semibold text-sm">
-                <Wifi className="w-4 h-4" style={{ color: "var(--accent)" }} />
+              <div className="flex items-center gap-2.5 font-semibold text-sm">
+                <span
+                  className="w-7 h-7 rounded-lg flex items-center justify-center"
+                  style={{ background: "var(--accent-violet-soft)", color: "var(--accent-violet)" }}
+                >
+                  <Wifi className="w-4 h-4" />
+                </span>
                 Network
               </div>
               <input
                 type="checkbox"
                 checked={settings.modules.net}
                 onChange={() => toggleModule("net")}
-                className="w-4 h-4 accent-blue-500 cursor-pointer"
+                className="w-4 h-4 accent-violet-500 cursor-pointer"
               />
             </div>
             <p className="text-xs" style={{ color: "var(--text-secondary)" }}>

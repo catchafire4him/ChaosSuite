@@ -65,7 +65,7 @@
 
 .pill[data-state="finalizing"] .dot,
 .pill[data-state="injecting"] .dot {
-  background: #60a5fa;
+  background: #22d3ee;
 }
 
 .pill[data-state="idle"] .dot {
@@ -166,7 +166,7 @@
   flex: none;
   border-radius: 50%;
   border: 2px solid rgba(148, 163, 184, 0.28);
-  border-top-color: #60a5fa;
+  border-top-color: #22d3ee;
   animation: spin 700ms linear infinite;
 }
 

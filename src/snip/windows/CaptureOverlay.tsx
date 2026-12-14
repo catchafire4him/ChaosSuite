@@ -243,7 +243,7 @@ export function CaptureOverlay() {
           onClick={() => setMode("region")}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition ${
             mode === "region"
-              ? "bg-indigo-500 text-white shadow-sm"
+              ? "bg-cyan-500 text-white shadow-sm"
               : "text-zinc-300 hover:bg-white/10"
           }`}
         >
@@ -254,7 +254,7 @@ export function CaptureOverlay() {
           onClick={() => setMode("window")}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition ${
             mode === "window"
-              ? "bg-indigo-500 text-white shadow-sm"
+              ? "bg-cyan-500 text-white shadow-sm"
               : "text-zinc-300 hover:bg-white/10"
           }`}
         >

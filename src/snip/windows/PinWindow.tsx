@@ -27,7 +27,7 @@ export function PinWindow({ captureId }: { captureId: string }) {
 
   return (
     <div
-      className="relative w-screen h-screen rounded-xl overflow-hidden border-2 border-indigo-400/70 shadow-2xl group bg-transparent"
+      className="relative w-screen h-screen rounded-xl overflow-hidden border-2 border-cyan-400/70 shadow-2xl group bg-transparent"
       style={{ opacity }}
       onWheel={(e) => {
         if (e.altKey) {

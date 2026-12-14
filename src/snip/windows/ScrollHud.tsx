@@ -106,7 +106,7 @@ export function ScrollHud() {
             title="Manual Scroll Mode"
             className={`p-1.5 rounded-xl transition ${
               isManual
-                ? "bg-indigo-500 text-white"
+                ? "bg-cyan-500 text-white"
                 : "bg-white/10 text-zinc-200 hover:bg-white/20"
             }`}
           >

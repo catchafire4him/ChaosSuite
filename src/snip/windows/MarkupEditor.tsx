@@ -527,7 +527,7 @@ export function MarkupEditor({ captureId }: { captureId: string }) {
               title={t.label}
               className={`p-2 rounded-xl transition ${
                 tool === t.id
-                  ? "bg-indigo-500 text-white shadow-sm"
+                  ? "bg-cyan-500 text-white shadow-sm"
                   : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]"
               }`}
             >
@@ -618,7 +618,7 @@ export function MarkupEditor({ captureId }: { captureId: string }) {
           </button>
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-semibold transition"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold transition"
           >
             {copiedFeedback ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             {copiedFeedback || "Copy"}

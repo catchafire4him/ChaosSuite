@@ -71,7 +71,7 @@ export const CollectionModal: React.FC<CollectionModalProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="New pinboard name (e.g., Snippets, Work)"
-                className="flex-1 px-3 py-1.5 rounded-lg border bg-transparent text-xs outline-none focus:border-blue-500"
+                className="flex-1 px-3 py-1.5 rounded-lg border bg-transparent text-xs outline-none focus:border-cyan-500"
                 style={{
                   borderColor: "var(--border-strong)",
                   color: "var(--text-primary)",
@@ -79,7 +79,7 @@ export const CollectionModal: React.FC<CollectionModalProps> = ({
               />
               <button
                 type="submit"
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-xs font-medium transition"
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-medium transition"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add

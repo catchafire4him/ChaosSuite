@@ -259,7 +259,7 @@ export function SettingsPage({ settings, onUpdateSettings }: Props) {
                 type="checkbox"
                 checked={settings.launch_at_startup}
                 onChange={toggleAutostart}
-                className="w-4 h-4 accent-blue-500 cursor-pointer"
+                className="w-4 h-4 accent-cyan-500 cursor-pointer"
               />
             </div>
           </section>

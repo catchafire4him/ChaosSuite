@@ -71,7 +71,7 @@ export const ClipList: React.FC<ClipListProps> = ({
             }}
             className={clsx(
               "group flex items-start gap-2.5 p-2 rounded-lg cursor-pointer transition-colors relative",
-              isSelected ? "ring-1 ring-blue-500/50" : "hover:bg-white/5"
+              isSelected ? "ring-1 ring-cyan-500/50" : "hover:bg-white/5"
             )}
             style={{
               backgroundColor: isSelected ? "var(--bg-selected)" : undefined,

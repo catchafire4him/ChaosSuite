@@ -86,7 +86,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
         data-tauri-drag-region
         className="flex items-center gap-2.5 px-4 py-3"
       >
-        <Search className="w-4 h-4 shrink-0 text-blue-400" />
+        <Search className="w-4 h-4 shrink-0 text-cyan-400" />
         <input
           ref={searchInputRef}
           type="text"
@@ -149,7 +149,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
             className={clsx(
               "p-1.5 rounded-md transition",
               windowPinned
-                ? "bg-blue-500/20 text-blue-400"
+                ? "bg-cyan-500/20 text-cyan-400"
                 : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
             )}
             title={windowPinned ? "Window pinned open" : "Pin window open"}
@@ -184,7 +184,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
                 className={clsx(
                   "flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium transition whitespace-nowrap",
                   active
-                    ? "bg-blue-500 text-white shadow-sm"
+                    ? "bg-cyan-500 text-white shadow-sm"
                     : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
                 )}
               >

@@ -156,7 +156,7 @@ export const PreviewPane: React.FC<PreviewPaneProps> = ({
                 {clip.image_path && (
                   <button
                     onClick={() => snipApi.openEditorForFile(clip.image_path!)}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-500/15 hover:bg-blue-500/25 text-blue-300 transition"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 transition"
                     title="Annotate in Markup Editor"
                   >
                     <Pencil className="w-3.5 h-3.5" />
@@ -272,7 +272,7 @@ export const PreviewPane: React.FC<PreviewPaneProps> = ({
               <div className="flex items-center gap-2 pt-2">
                 <button
                   onClick={() => openUrl(displayText)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-blue-500 hover:bg-blue-600 text-white text-xs font-medium transition"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-medium transition"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   Open in Browser
@@ -365,7 +365,7 @@ export const PreviewPane: React.FC<PreviewPaneProps> = ({
                     setTransformedText(null);
                     setActiveTransformId(null);
                   }}
-                  className="text-[11px] text-blue-400 hover:underline"
+                  className="text-[11px] text-cyan-400 hover:underline"
                 >
                   Reset
                 </button>
@@ -383,7 +383,7 @@ export const PreviewPane: React.FC<PreviewPaneProps> = ({
                   className={clsx(
                     "px-2 py-0.5 rounded text-[11px] transition border",
                     activeTransformId === t.id
-                      ? "bg-blue-500/20 text-blue-300 border-blue-500/40"
+                      ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40"
                       : "text-[var(--text-secondary)] border-white/8 hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
                   )}
                 >
@@ -403,7 +403,7 @@ export const PreviewPane: React.FC<PreviewPaneProps> = ({
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => onPaste(clip, false, transformedText ?? undefined)}
-            className="px-3 py-1.5 rounded-md bg-blue-500 hover:bg-blue-600 text-white font-medium transition flex items-center gap-1.5"
+            className="px-3 py-1.5 rounded-md bg-cyan-500 hover:bg-cyan-600 text-white font-medium transition flex items-center gap-1.5"
             title="Paste into previous window (Enter)"
           >
             Paste

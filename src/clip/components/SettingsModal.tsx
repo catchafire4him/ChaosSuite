@@ -80,7 +80,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 value={draft.hotkey}
                 onChange={(e) => setDraft({ ...draft, hotkey: e.target.value })}
                 placeholder="Ctrl+Backquote"
-                className="w-full px-2.5 py-1.5 rounded-lg border bg-transparent font-mono outline-none focus:border-blue-500"
+                className="w-full px-2.5 py-1.5 rounded-lg border bg-transparent font-mono outline-none focus:border-cyan-500"
                 style={{
                   borderColor: "var(--border-strong)",
                   color: "var(--text-primary)",
@@ -97,7 +97,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   setDraft({ ...draft, paste_stack_hotkey: e.target.value })
                 }
                 placeholder="Ctrl+Shift+V"
-                className="w-full px-2.5 py-1.5 rounded-lg border bg-transparent font-mono outline-none focus:border-blue-500"
+                className="w-full px-2.5 py-1.5 rounded-lg border bg-transparent font-mono outline-none focus:border-cyan-500"
                 style={{
                   borderColor: "var(--border-strong)",
                   color: "var(--text-primary)",
@@ -168,7 +168,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 onChange={(e) =>
                   setDraft({ ...draft, ocr_enabled: e.target.checked })
                 }
-                className="accent-blue-500 w-4 h-4"
+                className="accent-cyan-500 w-4 h-4"
               />
             </label>
 
@@ -187,7 +187,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 onChange={(e) =>
                   setDraft({ ...draft, launch_at_startup: e.target.checked })
                 }
-                className="accent-blue-500 w-4 h-4"
+                className="accent-cyan-500 w-4 h-4"
               />
             </label>
           </div>
@@ -209,7 +209,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   }
                 }}
                 placeholder="e.g. KeePassXC.exe"
-                className="flex-1 px-2.5 py-1.5 rounded-lg border bg-transparent font-mono outline-none focus:border-blue-500"
+                className="flex-1 px-2.5 py-1.5 rounded-lg border bg-transparent font-mono outline-none focus:border-cyan-500"
                 style={{
                   borderColor: "var(--border-strong)",
                   color: "var(--text-primary)",
@@ -275,7 +275,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <button
             onClick={handleSave}
             disabled={saving}
-            className="px-4 py-1.5 rounded-lg bg-blue-500 hover:bg-blue-600 text-white text-xs font-medium transition disabled:opacity-50"
+            className="px-4 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-medium transition disabled:opacity-50"
           >
             {saving ? "Saving..." : "Save Settings"}
           </button>

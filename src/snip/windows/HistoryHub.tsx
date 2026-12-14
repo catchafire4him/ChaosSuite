@@ -167,7 +167,7 @@ export function HistoryHub() {
       {/* Header */}
       <div className="px-6 py-4 bg-[#161922] border-b border-[var(--border-subtle)] flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-500 via-orange-400 to-cyan-400 flex items-center justify-center shadow-lg shadow-cyan-500/20">
             <Camera className="w-5 h-5 text-white" />
           </div>
           <div>
@@ -182,7 +182,7 @@ export function HistoryHub() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => api.startCapture("region")}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-semibold shadow-sm transition"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-white text-xs font-semibold shadow-sm transition"
           >
             <Crop className="w-3.5 h-3.5" />
             New Snip
@@ -211,7 +211,7 @@ export function HistoryHub() {
             onClick={() => setTab("history")}
             className={`pb-2.5 text-xs font-semibold flex items-center gap-1.5 border-b-2 transition ${
               tab === "history"
-                ? "border-indigo-400 text-white"
+                ? "border-cyan-400 text-white"
                 : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -222,7 +222,7 @@ export function HistoryHub() {
             onClick={() => setTab("settings")}
             className={`pb-2.5 text-xs font-semibold flex items-center gap-1.5 border-b-2 transition ${
               tab === "settings"
-                ? "border-indigo-400 text-white"
+                ? "border-cyan-400 text-white"
                 : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             }`}
           >

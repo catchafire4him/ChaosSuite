@@ -71,6 +71,10 @@ impl NetDb {
                 key   TEXT PRIMARY KEY,
                 value TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS oui_cache (
+                prefix TEXT PRIMARY KEY,
+                vendor TEXT NOT NULL
+            );
             "#,
         )
         .map_err(|e| e.to_string())?;
@@ -257,5 +261,24 @@ impl NetDb {
         )
         .map_err(|e| e.to_string())?;
         Ok(())
+    }
+
+    pub fn get_cached_vendor(&self, prefix: &str) -> Option<String> {
+        let conn = self.conn.lock().ok()?;
+        conn.query_row(
+            "SELECT vendor FROM oui_cache WHERE prefix = ?1",
+            params![prefix],
+            |r| r.get(0),
+        )
+        .ok()
+    }
+
+    pub fn cache_vendor(&self, prefix: &str, vendor: &str) {
+        if let Ok(conn) = self.conn.lock() {
+            let _ = conn.execute(
+                "INSERT INTO oui_cache (prefix, vendor) VALUES (?1, ?2) ON CONFLICT(prefix) DO UPDATE SET vendor = excluded.vendor",
+                params![prefix, vendor],
+            );
+        }
     }
 }

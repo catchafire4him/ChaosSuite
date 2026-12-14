@@ -529,13 +529,13 @@ export function NetworkView() {
             {/* Paid Plan Comparison */}
             <div className="pt-3 border-t space-y-2.5" style={{ borderColor: "var(--border-subtle)" }}>
               <div className="text-xs font-semibold">My Internet Plan (Optional)</div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0">
                 <input
                   type="number"
-                  placeholder="Down Mbps (e.g. 500)"
+                  placeholder="Down Mbps"
                   value={planDownDraft}
                   onChange={(e) => setPlanDownDraft(e.target.value)}
-                  className="flex-1 px-2.5 py-1.5 rounded-lg border text-xs"
+                  className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border text-xs"
                   style={{
                     background: "var(--bg-elevated)",
                     borderColor: "var(--border-subtle)",
@@ -544,10 +544,10 @@ export function NetworkView() {
                 />
                 <input
                   type="number"
-                  placeholder="Up Mbps (e.g. 20)"
+                  placeholder="Up Mbps"
                   value={planUpDraft}
                   onChange={(e) => setPlanUpDraft(e.target.value)}
-                  className="flex-1 px-2.5 py-1.5 rounded-lg border text-xs"
+                  className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border text-xs"
                   style={{
                     background: "var(--bg-elevated)",
                     borderColor: "var(--border-subtle)",
@@ -556,7 +556,7 @@ export function NetworkView() {
                 />
                 <button
                   onClick={handleSavePlan}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer"
+                  className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer"
                   style={{
                     background: "var(--bg-elevated)",
                     borderColor: "var(--border-subtle)",

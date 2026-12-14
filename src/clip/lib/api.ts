@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { invoke, convertFileSrc } from "@tauri-apps/api/core";
 import type {
   AppSettings,
@@ -70,6 +71,70 @@ export function toAssetUrl(path: string | null): string | null {
   } catch {
     return path;
   }
+}
+
+const clipImageCache = new Map<string, string>();
+const clipImageInFlight = new Map<string, Promise<string | null>>();
+
+export function loadClipImageUrl(
+  clipId: number,
+  thumb = false
+): Promise<string | null> {
+  const key = `${clipId}:${thumb ? "t" : "f"}`;
+  const cached = clipImageCache.get(key);
+  if (cached) return Promise.resolve(cached);
+
+  const existing = clipImageInFlight.get(key);
+  if (existing) return existing;
+
+  const promise = invoke<ArrayBuffer>("clip_get_image_bytes", {
+    id: clipId,
+    thumb,
+  })
+    .then((buf) => {
+      const blob = new Blob([buf], { type: "image/png" });
+      const url = URL.createObjectURL(blob);
+      clipImageCache.set(key, url);
+      return url;
+    })
+    .catch(() => null)
+    .finally(() => {
+      clipImageInFlight.delete(key);
+    });
+
+  clipImageInFlight.set(key, promise);
+  return promise;
+}
+
+export function useClipImageUrl(
+  clipId: number | null,
+  thumb = false
+): string | null {
+  const key = clipId != null ? `${clipId}:${thumb ? "t" : "f"}` : null;
+  const [url, setUrl] = useState<string | null>(() =>
+    key ? clipImageCache.get(key) ?? null : null
+  );
+
+  useEffect(() => {
+    if (clipId == null || !key) {
+      setUrl(null);
+      return;
+    }
+    const cached = clipImageCache.get(key);
+    if (cached) {
+      setUrl(cached);
+      return;
+    }
+    let cancelled = false;
+    loadClipImageUrl(clipId, thumb).then((resolved) => {
+      if (!cancelled) setUrl(resolved);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [clipId, thumb, key]);
+
+  return url;
 }
 
 export function formatRelativeTime(tsMs: number): string {

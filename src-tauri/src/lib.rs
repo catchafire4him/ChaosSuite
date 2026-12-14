@@ -336,6 +336,7 @@ pub fn run() {
             clip::commands::clip_assign_collection,
             clip::commands::clip_get_source_apps,
             clip::commands::clip_run_ocr_on_clip,
+            clip::commands::clip_get_image_bytes,
             clip::commands::clip_save_image_as,
             clip::commands::clip_get_paste_stack,
             clip::commands::clip_set_paste_stack_enabled,

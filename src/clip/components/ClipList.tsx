@@ -10,7 +10,28 @@ import {
   FileCode2,
 } from "lucide-react";
 import clsx from "clsx";
-import { formatRelativeTime, toAssetUrl } from "../lib/api";
+import { formatRelativeTime, useClipImageUrl } from "../lib/api";
+
+function ClipThumb({ clipId }: { clipId: number }) {
+  const thumbUrl = useClipImageUrl(clipId, true);
+  if (!thumbUrl) {
+    return (
+      <div className="w-11 h-11 rounded-md overflow-hidden border border-[var(--border-subtle)] bg-black/30 flex items-center justify-center">
+        <ImageIcon className="w-4 h-4 text-cyan-400/70" />
+      </div>
+    );
+  }
+  return (
+    <div className="w-11 h-11 rounded-md overflow-hidden border border-[var(--border-subtle)] bg-black/30 flex items-center justify-center">
+      <img
+        src={thumbUrl}
+        alt=""
+        className="w-full h-full object-cover"
+        loading="lazy"
+      />
+    </div>
+  );
+}
 import type { Clip } from "../types";
 import { ImageHoverZoom } from "./ImageHoverZoom";
 
@@ -52,7 +73,7 @@ export const ClipList: React.FC<ClipListProps> = ({
     >
       {clips.map((clip, idx) => {
         const isSelected = idx === selectedIndex;
-        const thumbUrl = clip.clip_type === "image" ? toAssetUrl(clip.thumb_path || clip.image_path) : null;
+        const hasImage = clip.clip_type === "image" && Boolean(clip.thumb_path || clip.image_path);
 
         return (
           <div
@@ -79,15 +100,8 @@ export const ClipList: React.FC<ClipListProps> = ({
           >
             {/* Leading visual indicator */}
             <div className="shrink-0 mt-0.5">
-              {clip.clip_type === "image" && thumbUrl ? (
-                <div className="w-11 h-11 rounded-md overflow-hidden border border-[var(--border-subtle)] bg-black/30 flex items-center justify-center">
-                  <img
-                    src={thumbUrl}
-                    alt=""
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
+              {hasImage ? (
+                <ClipThumb clipId={clip.id} />
               ) : clip.clip_type === "color" && clip.content_text ? (
                 <div
                   className="w-8 h-8 rounded-md border border-white/20 shadow-inner"

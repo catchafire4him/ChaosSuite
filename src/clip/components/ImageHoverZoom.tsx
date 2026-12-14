@@ -1,5 +1,5 @@
 import React from "react";
-import { formatBytes, toAssetUrl } from "../lib/api";
+import { formatBytes, useClipImageUrl } from "../lib/api";
 import type { Clip } from "../types";
 
 interface ImageHoverZoomProps {
@@ -8,9 +8,11 @@ interface ImageHoverZoomProps {
 }
 
 export const ImageHoverZoom: React.FC<ImageHoverZoomProps> = ({ clip, anchorRect }) => {
-  if (!clip || clip.clip_type !== "image" || !anchorRect) return null;
-  const imgUrl = toAssetUrl(clip.image_path || clip.thumb_path);
-  if (!imgUrl) return null;
+  const imgUrl = useClipImageUrl(
+    clip && clip.clip_type === "image" && anchorRect ? clip.id : null,
+    false
+  );
+  if (!clip || clip.clip_type !== "image" || !anchorRect || !imgUrl) return null;
 
   const popupWidth = 420;
   const popupMaxHeight = 360;

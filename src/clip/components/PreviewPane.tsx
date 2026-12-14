@@ -18,7 +18,7 @@ import {
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { save } from "@tauri-apps/plugin-dialog";
 import clsx from "clsx";
-import { api, formatBytes, toAssetUrl } from "../lib/api";
+import { api, formatBytes, useClipImageUrl } from "../lib/api";
 import { api as snipApi } from "../../snip/lib/tauri";
 import {
   parseColorFormats,
@@ -86,6 +86,11 @@ export const PreviewPane: React.FC<PreviewPaneProps> = ({
     }
   }, [clip]);
 
+  const fullImageUrl = useClipImageUrl(
+    clip && clip.clip_type === "image" ? clip.id : null,
+    false
+  );
+
   if (!clip) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center text-[var(--text-muted)] p-6">
@@ -123,7 +128,6 @@ export const PreviewPane: React.FC<PreviewPaneProps> = ({
 
   const displayText = transformedText ?? clip.content_text ?? "";
   const isTextLike = ["text", "html", "code", "link"].includes(clip.clip_type);
-  const fullImageUrl = toAssetUrl(clip.image_path || clip.thumb_path);
 
   return (
     <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden">

@@ -1,6 +1,6 @@
 import React from "react";
 import { X } from "lucide-react";
-import { formatBytes, toAssetUrl } from "../lib/api";
+import { formatBytes, useClipImageUrl } from "../lib/api";
 import type { Clip } from "../types";
 
 interface QuickLookModalProps {
@@ -9,8 +9,11 @@ interface QuickLookModalProps {
 }
 
 export const QuickLookModal: React.FC<QuickLookModalProps> = ({ clip, onClose }) => {
+  const imgUrl = useClipImageUrl(
+    clip && clip.clip_type === "image" ? clip.id : null,
+    false
+  );
   if (!clip) return null;
-  const imgUrl = clip.clip_type === "image" ? toAssetUrl(clip.image_path || clip.thumb_path) : null;
 
   return (
     <div

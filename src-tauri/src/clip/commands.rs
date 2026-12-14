@@ -106,6 +106,27 @@ pub fn clip_get_source_apps(state: State<'_, ClipState>) -> Result<Vec<String>, 
 }
 
 #[tauri::command]
+pub fn clip_get_image_bytes(
+    state: State<'_, ClipState>,
+    id: i64,
+    thumb: Option<bool>,
+) -> Result<tauri::ipc::Response, String> {
+    let clip = state
+        .db
+        .get_clip(id)?
+        .ok_or_else(|| "Clip not found".to_string())?;
+    let use_thumb = thumb.unwrap_or(false);
+    let path = if use_thumb {
+        clip.thumb_path.as_deref().or(clip.image_path.as_deref())
+    } else {
+        clip.image_path.as_deref().or(clip.thumb_path.as_deref())
+    }
+    .ok_or_else(|| "Clip has no image file".to_string())?;
+    let bytes = fs::read(path).map_err(|e| format!("Failed to read clip image: {e}"))?;
+    Ok(tauri::ipc::Response::new(bytes))
+}
+
+#[tauri::command]
 pub fn clip_save_image_as(state: State<'_, ClipState>, id: i64, dest_path: String) -> Result<(), String> {
     let clip = state
         .db

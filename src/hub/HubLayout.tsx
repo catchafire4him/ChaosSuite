@@ -6,9 +6,9 @@ import {
   Mic,
   FileText,
   Settings,
-  Sparkles,
   Wifi,
 } from "lucide-react";
+import logoUrl from "../assets/logo.png";
 import { suiteApi, type SuiteSettings } from "../lib/suiteApi";
 import {
   checkForAppUpdate,
@@ -146,24 +146,20 @@ export function HubLayout() {
         }}
       >
         <div className="flex items-center gap-2.5 px-2.5 py-2.5 mb-2">
-          <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-white shadow-sm"
-            style={{
-              background:
-                "linear-gradient(135deg, #2563eb 0%, #7c3aed 60%, #db2777 100%)",
-            }}
-          >
-            <Sparkles className="w-4 h-4" />
-          </div>
+          <img
+            src={logoUrl}
+            alt="Chaos Suite"
+            className="w-9 h-9 rounded-lg object-contain shrink-0 shadow-sm"
+          />
           <div>
-            <div className="text-sm font-semibold leading-tight">
+            <div className="text-sm font-bold leading-tight bg-gradient-to-r from-pink-500 via-orange-400 to-cyan-400 bg-clip-text text-transparent">
               Chaos Suite
             </div>
             <div
               className="text-[11px]"
               style={{ color: "var(--text-muted)" }}
             >
-              Windows Utility Hub
+              Desktop Utility Toolkit
             </div>
           </div>
         </div>

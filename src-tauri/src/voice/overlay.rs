@@ -16,8 +16,8 @@ use std::time::Duration;
 use tauri::{AppHandle, Manager, PhysicalPosition};
 use windows::Win32::Foundation::HWND;
 use windows::Win32::UI::WindowsAndMessaging::{
-    GetWindowLongPtrW, SetWindowLongPtrW, ShowWindow, GWL_EXSTYLE, SW_SHOWNOACTIVATE,
-    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
+    GetWindowLongPtrW, IsWindowVisible, SetWindowLongPtrW, ShowWindow, GWL_EXSTYLE, SW_HIDE,
+    SW_SHOWNOACTIVATE, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
 };
 
 pub const LABEL: &str = "voice-overlay";
@@ -101,12 +101,25 @@ pub fn show_no_activate(window: &tauri::WebviewWindow) {
     }
 }
 
+pub fn hide_window_direct(window: &tauri::WebviewWindow) {
+    if let Ok(hwnd) = window.hwnd() {
+        unsafe {
+            let _ = ShowWindow(HWND(hwnd.0 as _), SW_HIDE);
+        }
+    }
+    let _ = window.hide();
+}
+
 pub fn show(app: &AppHandle) {
     GENERATION.fetch_add(1, Ordering::SeqCst);
     let Some(window) = app.get_webview_window(LABEL) else {
         return;
     };
-    if window.is_visible().unwrap_or(false) {
+    let already_visible = window
+        .hwnd()
+        .map(|h| unsafe { IsWindowVisible(HWND(h.0 as _)).as_bool() })
+        .unwrap_or(false);
+    if already_visible {
         return;
     }
     // Re-position on each appearance so it follows the active monitor.
@@ -125,7 +138,7 @@ pub fn hide_after(app: &AppHandle, delay: Duration) {
             return; // superseded
         }
         if let Some(window) = app.get_webview_window(LABEL) {
-            let _ = window.hide();
+            hide_window_direct(&window);
         }
     });
 }

@@ -113,7 +113,7 @@ pub fn show(app: &AppHandle) {
 pub fn hide(app: &AppHandle) {
     for label in [BUTTON, TARGET] {
         if let Some(window) = app.get_webview_window(label) {
-            let _ = window.hide();
+            crate::voice::overlay::hide_window_direct(&window);
         }
     }
 }
@@ -140,7 +140,7 @@ pub fn show_target(app: &AppHandle, showing: bool) {
             crate::voice::overlay::show_no_activate(&target);
             let _ = target.set_always_on_top(true);
         } else {
-            let _ = target.hide();
+            crate::voice::overlay::hide_window_direct(&target);
         }
     }
 }

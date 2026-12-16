@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import type { Settings } from "./api";
 
@@ -53,15 +53,24 @@ export function useWindowHotkeys(
   settings: Settings | null,
   dictating: boolean = false
 ) {
+  const heldRef = useRef(false);
+  const dictatingRef = useRef(dictating);
+
+  useEffect(() => {
+    dictatingRef.current = dictating;
+    if (!dictating) {
+      heldRef.current = false;
+    }
+  }, [dictating]);
+
   useEffect(() => {
     const code = dictationCode(settings?.hotkey);
-    let held = false;
 
     const onKeyDown = (e: KeyboardEvent) => {
       // Escape cancels an in-progress dictation without pasting anything.
-      if (e.code === "Escape" && !e.repeat && (held || dictating)) {
+      if (e.code === "Escape" && !e.repeat && (heldRef.current || dictatingRef.current)) {
         e.preventDefault();
-        held = false;
+        heldRef.current = false;
         invoke("ui_hotkey", { kind: "cancel" }).catch(() => {});
         return;
       }
@@ -78,15 +87,15 @@ export function useWindowHotkeys(
         return;
       }
       // `repeat` guards against auto-repeat opening a second session.
-      if (e.code === code && !e.repeat && !held) {
-        held = true;
+      if (e.code === code && !e.repeat && !heldRef.current) {
+        heldRef.current = true;
         invoke("ui_hotkey", { kind: "press" }).catch(() => {});
       }
     };
 
     const onKeyUp = (e: KeyboardEvent) => {
-      if (e.code === code && held) {
-        held = false;
+      if (e.code === code && (heldRef.current || dictatingRef.current)) {
+        heldRef.current = false;
         invoke("ui_hotkey", { kind: "release" }).catch(() => {});
       }
     };
@@ -94,8 +103,8 @@ export function useWindowHotkeys(
     // Losing focus mid-hold would otherwise leave a recording running with no
     // key-up ever arriving.
     const onBlur = () => {
-      if (held) {
-        held = false;
+      if (heldRef.current) {
+        heldRef.current = false;
         invoke("ui_hotkey", { kind: "release" }).catch(() => {});
       }
     };
@@ -108,5 +117,5 @@ export function useWindowHotkeys(
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", onBlur);
     };
-  }, [settings?.hotkey, settings?.notesHotkey, settings?.callHotkey, dictating]);
+  }, [settings?.hotkey, settings?.notesHotkey, settings?.callHotkey]);
 }

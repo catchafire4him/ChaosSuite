@@ -1268,12 +1268,13 @@ fn process_dictation(
         match live_session.finish() {
             Ok(result) => {
                 crate::logln!(
-                    "[engine] live finalize {} ms{}",
+                    "[engine] live finalize {} ms{}{}",
                     result.finalize_ms,
-                    if result.from_partial { " (from interim)" } else { "" }
+                    if result.from_partial { " (from interim)" } else { "" },
+                    if result.incomplete_tail { " (incomplete tail)" } else { "" }
                 );
                 source = if result.from_partial { "live-interim" } else { "live-final" };
-                only_a_guess = result.from_partial;
+                only_a_guess = result.from_partial || result.incomplete_tail;
                 transcribe_ms = result.finalize_ms as i64;
                 text = result.transcript;
             }

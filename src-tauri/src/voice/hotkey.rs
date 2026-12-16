@@ -376,6 +376,36 @@ pub fn install_and_pump(tx: Sender<Event>) -> Result<()> {
             );
         }
 
+        // Hardware key-up watchdog: if Windows ever drops a WM_KEYUP (e.g.
+        // focus moved to an elevated/UAC window, Chaos Suite's own window, or
+        // during a hook rebuild), GetAsyncKeyState still reads the real physical
+        // key state and recovers the missed release within ~200 ms.
+        std::thread::spawn(|| {
+            let mut up_polls = 0u8;
+            loop {
+                if HELD.load(Ordering::Relaxed) {
+                    std::thread::sleep(std::time::Duration::from_millis(100));
+                    let vk = BOUND_VK.load(Ordering::Relaxed) as i32;
+                    let physically_down = (GetAsyncKeyState(vk) as u16 & 0x8000) != 0;
+                    if physically_down {
+                        up_polls = 0;
+                    } else {
+                        up_polls += 1;
+                        if up_polls >= 2 && HELD.swap(false, Ordering::SeqCst) {
+                            up_polls = 0;
+                            crate::logln!(
+                                "[hotkey] recovered missed key-up via GetAsyncKeyState"
+                            );
+                            emit(Event::Release);
+                        }
+                    }
+                } else {
+                    up_polls = 0;
+                    std::thread::sleep(std::time::Duration::from_millis(250));
+                }
+            }
+        });
+
         // Reports whether Windows is actually invoking the callback. Runs on
         // its own thread so the pump is never delayed.
         std::thread::spawn(|| {

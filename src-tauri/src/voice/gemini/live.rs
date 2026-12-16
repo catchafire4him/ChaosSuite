@@ -47,6 +47,9 @@ pub struct LiveResult {
     /// True when no final arrived and the interim hypothesis was used, which
     /// is slightly less accurate than a proper final.
     pub from_partial: bool,
+    /// True when the server ended a turn early and the trailing audio after it
+    /// never produced a final (so batch re-transcription should recover the tail).
+    pub incomplete_tail: bool,
 }
 
 pub struct LiveSession {
@@ -325,18 +328,27 @@ async fn session(
                         break;
                     }
                     early_turns += 1;
-                    // The server ended the turn on its own, before the user let
-                    // go -- its silence detection fired mid-dictation. Bank the
-                    // interim text now, because the next turn resets it.
+                    // The server ended the turn on its own (e.g. max turn duration
+                    // on a 3+ minute dictation) before the user let go. Bank the
+                    // interim text AND immediately send a fresh activityStart so
+                    // the server keeps transcribing all remaining speech!
                     if !last_partial.trim().is_empty() {
                         append_segment(&mut banked_interim, &last_partial);
                         last_partial.clear();
                     }
                     crate::logln!(
                         "[live] server ended the turn early after {chunks_sent} chunks \
-                         ({} chars banked)",
+                         ({} chars banked) — sending fresh activityStart to continue",
                         banked_interim.trim().len()
                     );
+                    if let Err(e) = write
+                        .send(Message::Text(
+                            json!({ "realtimeInput": { "activityStart": {} } }).to_string(),
+                        ))
+                        .await
+                    {
+                        crate::logln!("[live] failed to send continuation activityStart: {e}");
+                    }
                 }
             }
 
@@ -420,7 +432,11 @@ async fn session(
     // Fall back to the interim hypothesis, banked segments included. The user
     // watched this text appear live, so reporting "no transcript" while
     // holding it would be both wrong and baffling.
-    let interim = last_partial.trim().to_string();
+    let mut interim = banked_interim.trim().to_string();
+    if !last_partial.trim().is_empty() {
+        append_segment(&mut interim, &last_partial);
+    }
+    let interim = interim.trim().to_string();
 
     if result.transcript.is_empty() && !interim.is_empty() {
         crate::logln!(
@@ -429,6 +445,13 @@ async fn session(
         );
         result.transcript = interim;
         result.from_partial = true;
+    }
+
+    if early_turns > 0
+        && finals_after_end == 0
+        && matches!(ended, "finalize timeout" | "finalize cap" | "socket closed")
+    {
+        result.incomplete_tail = true;
     }
 
     // One line per session, success or failure. Reading a run of these is

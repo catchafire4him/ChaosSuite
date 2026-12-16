@@ -243,6 +243,7 @@ unsafe extern "system" fn keyboard_proc(code: i32, wparam: WPARAM, lparam: LPARA
             && matches!(wparam.0 as u32, WM_KEYDOWN | WM_SYSKEYDOWN)
             && (HELD.load(Ordering::Relaxed) || DICTATION_ACTIVE.load(Ordering::Relaxed))
         {
+            HELD.store(false, Ordering::SeqCst);
             emit(Event::Cancel);
             return LRESULT(1);
         }
@@ -522,5 +523,9 @@ pub fn request_sync_prebuffer() {
 /// engine cannot tell the difference. This covers the one case the hook
 /// cannot, without giving up key suppression everywhere else.
 pub fn inject_event(event: Event) {
+    match event {
+        Event::Release | Event::Cancel => HELD.store(false, Ordering::SeqCst),
+        _ => {}
+    }
     emit(event);
 }

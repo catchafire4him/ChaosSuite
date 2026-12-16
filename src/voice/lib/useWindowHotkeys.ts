@@ -71,32 +71,32 @@ export function useWindowHotkeys(
       if (e.code === "Escape" && !e.repeat && (heldRef.current || dictatingRef.current)) {
         e.preventDefault();
         heldRef.current = false;
-        invoke("ui_hotkey", { kind: "cancel" }).catch(() => {});
+        invoke("voice_ui_hotkey", { kind: "cancel" }).catch(() => {});
         return;
       }
       // Notes is checked first to match the hook, so a colliding binding
       // behaves the same way in both places rather than diverging.
       if (matchesNotesChord(e, settings?.notesHotkey)) {
         e.preventDefault();
-        invoke("ui_hotkey", { kind: "notesToggle" }).catch(() => {});
+        invoke("voice_ui_hotkey", { kind: "notesToggle" }).catch(() => {});
         return;
       }
       if (matchesCallChord(e, settings?.callHotkey)) {
         e.preventDefault();
-        invoke("ui_hotkey", { kind: "callToggle" }).catch(() => {});
+        invoke("voice_ui_hotkey", { kind: "callToggle" }).catch(() => {});
         return;
       }
       // `repeat` guards against auto-repeat opening a second session.
       if (e.code === code && !e.repeat && !heldRef.current) {
         heldRef.current = true;
-        invoke("ui_hotkey", { kind: "press" }).catch(() => {});
+        invoke("voice_ui_hotkey", { kind: "press" }).catch(() => {});
       }
     };
 
     const onKeyUp = (e: KeyboardEvent) => {
       if (e.code === code && (heldRef.current || dictatingRef.current)) {
         heldRef.current = false;
-        invoke("ui_hotkey", { kind: "release" }).catch(() => {});
+        invoke("voice_ui_hotkey", { kind: "release" }).catch(() => {});
       }
     };
 
@@ -105,7 +105,7 @@ export function useWindowHotkeys(
     const onBlur = () => {
       if (heldRef.current) {
         heldRef.current = false;
-        invoke("ui_hotkey", { kind: "release" }).catch(() => {});
+        invoke("voice_ui_hotkey", { kind: "release" }).catch(() => {});
       }
     };
 

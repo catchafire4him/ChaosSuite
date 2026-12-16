@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { onStatus, type StatusEvent } from "../lib/api";
 import "./overlay.css";
@@ -22,9 +23,30 @@ export function Overlay() {
     const unLevel = listen<number>("engine://level", (e) => {
       levelRef.current = e.payload;
     });
+    // Defense-in-depth: if the overlay window ever receives keyboard focus,
+    // still honor Escape (cancel) and dictation key-up (release).
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.code === "Escape") {
+        invoke("voice_ui_hotkey", { kind: "cancel" }).catch(() => {});
+      }
+    };
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (
+        e.code === "ControlRight" ||
+        e.code === "AltRight" ||
+        e.code === "ShiftRight" ||
+        e.code === "F24"
+      ) {
+        invoke("voice_ui_hotkey", { kind: "release" }).catch(() => {});
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
     return () => {
       unStatus.then((f) => f()).catch(() => {});
       unLevel.then((f) => f()).catch(() => {});
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
     };
   }, []);
 

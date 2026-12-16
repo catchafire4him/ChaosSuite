@@ -16,7 +16,8 @@ use std::time::Duration;
 use tauri::{AppHandle, Manager, PhysicalPosition};
 use windows::Win32::Foundation::HWND;
 use windows::Win32::UI::WindowsAndMessaging::{
-    GetWindowLongPtrW, SetWindowLongPtrW, GWL_EXSTYLE, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
+    GetWindowLongPtrW, SetWindowLongPtrW, ShowWindow, GWL_EXSTYLE, SW_SHOWNOACTIVATE,
+    WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
 };
 
 pub const LABEL: &str = "voice-overlay";
@@ -85,6 +86,21 @@ pub fn position(app: &AppHandle) {
     ));
 }
 
+/// Shows a window via Win32 `SW_SHOWNOACTIVATE` so it NEVER steals focus from
+/// the user's active app (Tauri's `window.show()` calls `SW_SHOW`, which can
+/// activate the window and pull focus away from the target app / global hook).
+pub fn show_no_activate(window: &tauri::WebviewWindow) {
+    if let Ok(hwnd) = window.hwnd() {
+        let h = HWND(hwnd.0 as _);
+        make_non_activating(h);
+        unsafe {
+            let _ = ShowWindow(h, SW_SHOWNOACTIVATE);
+        }
+    } else {
+        let _ = window.show();
+    }
+}
+
 pub fn show(app: &AppHandle) {
     GENERATION.fetch_add(1, Ordering::SeqCst);
     let Some(window) = app.get_webview_window(LABEL) else {
@@ -95,7 +111,7 @@ pub fn show(app: &AppHandle) {
     }
     // Re-position on each appearance so it follows the active monitor.
     position(app);
-    let _ = window.show();
+    show_no_activate(&window);
 }
 
 /// Hides after `delay`, unless another state change has happened since.

@@ -105,15 +105,7 @@ fn screen(window: &tauri::WebviewWindow) -> Option<(f64, f64, f64)> {
 
 pub fn show(app: &AppHandle) {
     if let Some(button) = app.get_webview_window(BUTTON) {
-        let _ = button.show();
-        // Re-asserted on every show. Tauri can rebuild the native window, and
-        // a button that has quietly become focus-stealing breaks pasting in a
-        // way that is hard to connect back to this.
-        if let Ok(hwnd) = button.hwnd() {
-            // Tauri bundles its own windows crate, so its handle is a
-            // distinct type from ours over the same pointer.
-            crate::voice::overlay::make_non_activating(HWND(hwnd.0 as _));
-        }
+        crate::voice::overlay::show_no_activate(&button);
         let _ = button.set_always_on_top(true);
     }
 }
@@ -145,7 +137,7 @@ pub fn position(app: &AppHandle) -> Option<(f64, f64)> {
 pub fn show_target(app: &AppHandle, showing: bool) {
     if let Some(target) = app.get_webview_window(TARGET) {
         if showing {
-            let _ = target.show();
+            crate::voice::overlay::show_no_activate(&target);
             let _ = target.set_always_on_top(true);
         } else {
             let _ = target.hide();
